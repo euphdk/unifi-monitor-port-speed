@@ -2,6 +2,10 @@
 
 Small Go tool that monitors a specific UniFi switch port and prints an alert to stderr when the link is FE (100 Mbps).
 
+## Disclaimer
+
+This is a vibecoded tool. Treat it as an unofficial utility and review, test, and adapt it before relying on it in production or critical environments.
+
 The monitor tracks transitions and alerts when:
 
 - initial observed state is FE
