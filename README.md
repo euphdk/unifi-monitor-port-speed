@@ -26,6 +26,7 @@ Set these environment variables:
 - `UNIFI_PORT_IDX` (required), numeric port index
 - `UNIFI_SITE` (optional), default: `default`
 - `POLL_INTERVAL` (optional), Go duration format, default: `15s`
+- `VERBOSE` (optional), `true`/`1`/`yes` to print every observed poll result
 - `INSECURE_SKIP_TLS_VERIFY` (optional), `true`/`1`/`yes` for self-signed certs
 
 ## Run
@@ -37,6 +38,7 @@ UNIFI_PASSWORD="secret" \
 UNIFI_DEVICE_MAC="aa:bb:cc:dd:ee:ff" \
 UNIFI_PORT_IDX="5" \
 POLL_INTERVAL="15s" \
+VERBOSE="true" \
 INSECURE_SKIP_TLS_VERIFY="true" \
 go run ./cmd/unifi-port-watch
 ```

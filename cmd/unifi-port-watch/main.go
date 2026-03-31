@@ -23,6 +23,7 @@ type appConfig struct {
 	DeviceMAC          string
 	PortIdx            int
 	PollInterval       time.Duration
+	Verbose            bool
 	InsecureSkipVerify bool
 }
 
@@ -52,7 +53,7 @@ func main() {
 	ticker := time.NewTicker(cfg.PollInterval)
 	defer ticker.Stop()
 
-	logger.Printf("starting monitor for device=%s port_idx=%d interval=%s", cfg.DeviceMAC, cfg.PortIdx, cfg.PollInterval)
+	logger.Printf("starting monitor for device=%s port_idx=%d interval=%s verbose=%t", cfg.DeviceMAC, cfg.PortIdx, cfg.PollInterval, cfg.Verbose)
 
 	pollOnce := func() {
 		pollCtx, cancel := context.WithTimeout(ctx, 30*time.Second)
@@ -68,6 +69,9 @@ func main() {
 		event := detector.Observe(state, speed)
 
 		now := time.Now().Format(time.RFC3339)
+		if cfg.Verbose {
+			logger.Printf("[%s] OBSERVE device=%s port_idx=%d speed=%dMbps state=%s", now, cfg.DeviceMAC, cfg.PortIdx, speed, state.String())
+		}
 		if event.Alert {
 			logger.Printf("[%s] ALERT device=%s port_idx=%d speed=%dMbps state=%s msg=%q", now, cfg.DeviceMAC, cfg.PortIdx, speed, state.String(), event.Message)
 			return
@@ -126,6 +130,7 @@ func loadConfig() (appConfig, error) {
 		cfg.PollInterval = d
 	}
 
+	cfg.Verbose = parseBool(os.Getenv("VERBOSE"))
 	cfg.InsecureSkipVerify = parseBool(os.Getenv("INSECURE_SKIP_TLS_VERIFY"))
 
 	if cfg.BaseURL == "" {
